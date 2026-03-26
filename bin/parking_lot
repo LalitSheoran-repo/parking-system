@@ -1,0 +1,13 @@
+#!/bin/bash
+# Runner script for the parking lot application.
+# Usage:
+#   bin/parking_lot <input_file>   — file mode
+#   bin/parking_lot                — interactive mode
+
+cd "$(dirname "$0")/.."
+
+if [ $# -ge 1 ]; then
+    python3 main.py "$1"
+else
+    python3 main.py
+fi

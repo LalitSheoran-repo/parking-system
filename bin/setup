@@ -1,0 +1,39 @@
+#!/bin/bash
+# Setup script for the parking lot application.
+# Installs dependencies, verifies environment, and runs the test suite.
+
+cd "$(dirname "$0")/.."
+
+echo "Setting up parking lot system..."
+
+# Verify Python 3 is available
+if ! command -v python3 &> /dev/null; then
+    echo "Python 3 is required but not installed."
+    exit 1
+fi
+
+echo "Python 3 found: $(python3 --version)"
+
+# Install dependencies
+echo "Installing dependencies..."
+pip install -r requirements.txt --quiet 2>/dev/null || pip3 install -r requirements.txt --quiet
+INSTALL_EXIT=$?
+
+if [ $INSTALL_EXIT -ne 0 ]; then
+    echo "Failed to install dependencies."
+    exit $INSTALL_EXIT
+fi
+
+# Run tests
+echo "Running tests..."
+python3 -m pytest tests/ -v
+TEST_EXIT=$?
+
+if [ $TEST_EXIT -eq 0 ]; then
+    echo "All tests passed!"
+else
+    echo "Some tests failed."
+    exit $TEST_EXIT
+fi
+
+echo "Setup complete."
